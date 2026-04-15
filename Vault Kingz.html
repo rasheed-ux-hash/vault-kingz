@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault Kingz</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        header{
+            background: #111827;
+            padding: 15px;
+        }
+
+        .logo{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: left;
+        }
+
+        .logo img{
+            width: 50px;
+        }
+
+        .logo h1{
+            font-size: 18px;
+            color: #38bdf8;
+            letter-spacing: 2px;
+        }
+
+        button{
+            display: block;
+            margin: 15px auto;
+            padding: 12px 20px;
+            border:none;
+            border-radius: 8px;
+            background: #38bdf8;
+            color: black;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .section{
+            display: none;
+            padding: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .active{
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeln 0.5s ease;
+        }
+
+        @keyframes fadeln{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity: 1px;
+                transform: translateY(0);
+            }
+        }
+
+        .card{
+            background: #1f2937;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .whatsapp{
+            display: inline-block;
+            margin-top: 10px;
+            padding:10px 15px;
+            background: #25D366;
+            color: White;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        footer{
+            text-align: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.4);
+            margin-top: 30px;
+        }
+    </style>
+
+    <script>
+        function showSection(id){
+            document.querySelectorAll('.section').forEach(function(sec){sec.classList.remove('active')});
+            document.getElementById(id).classList.add('active');
+        }
+    </script>
+
+    </head>
+
+    <body>
+
+        <header>
+            <div class="logo">
+                <img src="IMG-20260109-WA0000.jpg" alt="logo" width="50">
+                <h1>VAULT KINGZ</h1>
+            </div>
+         </header>
+    
+         <!--HOME-->
+        <div id="home"class="section active">
+            <h2>Welcome to Vault Kingz</h2>
+
+            <img src="IMG-20260109-WA0000.jpg" width="300" height="300">
+
+            <button onclick="showSection('about')">About Us</button>
+            <button onclick="showSection('services')">Services</button>
+            <button onclick="showSection('team')">Team</button>
+        </div>
+
+        <!--ABOUT-->
+            <div id="about"class="section">
+            <h2>About Us</h2>
+            <p>Vault Kingz is a company created by Mr. JOSEPH LOUIS MALALE which mainly deals with trading, techinical assistance, and supporting small business.</p>
+
+            <img src="IMG-20260109-WA0000.jpg" width="300">
+
+            <button onclick="showSection('home')">&LeftArrow;Back Home</button>
+        </div>
+
+        <!--SERVICES-->
+        <div id="services"class="section">
+            <h2>Services</h2>
+
+            <div class="card">
+                <h3>Trading</h3>
+                <a class="whatsapp" href="https://wa.me/255795258714">Chat For this Service</a>
+            </div>
+
+            <div class="card">
+                <h3>Technical Assistance</h3>
+                <a class="whatsapp" href="https://wa.me/255656120534">Chat For This Service</a>
+            </div>
+
+            <div class="card">
+                <h3>Small Business Suport</h3>
+                <a class="whatsapp" href="https://wa.me/255765361121">Chat For this Service</a>
+            </div>
+
+                <button onclick="showSection('home')">&leftarrow;Back Home</button>
+        </div>
+
+        <!--TEAM-->
+        <div id="team"class="section">
+            <h2>Team</h2>
+            <div class="card">CEO - MR. JOEKING</div>
+            <div class="card">DSI - MR. NOEL</div>
+            <div class="card">CFO - MR. JOVIN</div>
+            <div class="card">CTO - MR. RASHEED</div>
+            <div class="card">CISO- MR. GEMIN</div>
+            <div class="card">COO - MR. PRESIDAH</div>
+
+            <button onclick="showSection('home')">&leftarrow;Back Home</button>
+        </div>
+
+        <footer>
+            &copy 2026 Vault Kingz. All rights reserved.
+        </footer>
+
+    </body>
+</html>
